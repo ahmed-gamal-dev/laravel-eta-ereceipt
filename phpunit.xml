@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true">
+    <testsuites>
+        <testsuite name="laravel-eta-ereceipt">
+            <directory suffix=".php">tests</directory>
+            <exclude>tests/._*.php</exclude>
+            <exclude>tests/TestCase.php</exclude>
+            <exclude>tests/bootstrap.php</exclude>
+        </testsuite>
+    </testsuites>
+</phpunit>
