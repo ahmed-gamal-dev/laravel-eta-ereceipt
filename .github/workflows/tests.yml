@@ -12,8 +12,8 @@ jobs:
       matrix:
         include:
           - php: '8.2'
-            laravel: '11'
-            testbench: '9'
+            laravel: '12'
+            testbench: '10'
           - php: '8.3'
             laravel: '12'
             testbench: '10'
@@ -27,9 +27,14 @@ jobs:
           php-version: ${{ matrix.php }}
           coverage: none
           extensions: bcmath, json, openssl
+      - run: composer require --dev "laravel/framework:^${{ matrix.laravel }}.0" "orchestra/testbench:^${{ matrix.testbench }}.0" --no-interaction --no-update
+      # Patched versions of Pint require PHP 8.3 or newer.
+      - if: matrix.php == '8.2'
+        run: composer remove --dev laravel/pint --no-update --no-interaction
       - uses: ramsey/composer-install@v3
         with:
           dependency-versions: highest
       - run: composer validate --strict
       - run: composer test
-      - run: composer format:check
+      - if: matrix.php != '8.2'
+        run: composer format:check

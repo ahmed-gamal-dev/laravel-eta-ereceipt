@@ -3,6 +3,27 @@
     "description": "Egyptian Tax Authority e-receipt documents, receipt UUID chain, CAdES-BES signing and POS batch submission for Laravel.",
     "type": "library",
     "license": "MIT",
+    "keywords": [
+        "laravel",
+        "eta",
+        "ereceipt",
+        "egypt",
+        "pos",
+        "cades",
+        "php"
+    ],
+    "authors": [
+        {
+            "name": "Ahmed Gamal",
+            "homepage": "https://github.com/ahmed-gamal-dev",
+            "role": "Developer"
+        }
+    ],
+    "homepage": "https://github.com/ahmed-gamal-dev/laravel-eta-ereceipt",
+    "support": {
+        "issues": "https://github.com/ahmed-gamal-dev/laravel-eta-ereceipt/issues",
+        "source": "https://github.com/ahmed-gamal-dev/laravel-eta-ereceipt"
+    },
     "require": {
         "php": "^8.2",
         "ext-bcmath": "*",
